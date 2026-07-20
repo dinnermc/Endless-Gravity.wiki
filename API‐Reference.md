@@ -1,5 +1,3 @@
-# API Reference
-
 Endless Gravity exposes an API for other mods to interact with gravity mechanics.
 
 ## Adding as a Dependency
