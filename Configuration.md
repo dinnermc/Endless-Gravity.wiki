@@ -1,5 +1,3 @@
-# Configuration
-
 All settings are accessible from the NeoForge mod list.
 
 ## Gravity
