@@ -1,5 +1,3 @@
-# Addon Development
-
 This guide covers creating mods that extend Endless Gravity's mechanics.
 
 ## Use Cases
