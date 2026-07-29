@@ -1,23 +1,27 @@
 # Addon API
 
-Endless Gravity provides four events on `NeoForge.EVENT_BUS` and a public API class `EndlessGravityAPI`.
+Endless Gravity provides events on `NeoForge.EVENT_BUS` and a public API class `EndlessGravityAPI`.
+
+---
 
 ## Events
 
+All events are in the `dinner.dev.endless_gravity.event` package.
+
 | Event | Cancellable | When | Use case |
 |---|---|---|---|
-| `GravityImmunityEvent` | Yes | Before the tag-based immunity check | Grant/deny temporary immunity per tick |
-| `GravityApplicationEvent` | Yes | Before gravity is applied | Override offset or cancel entirely |
+| `GravityImmunityEvent` | Yes | Before tag-based immunity check | Grant/deny per-tick immunity |
+| `GravityApplicationEvent` | Yes | Before gravity offset is applied | Override offset or cancel entirely |
 | `GravityAppliedEvent` | No | After gravity is applied | React to the applied offset |
-| `FallDamageCalculationEvent` | Yes | When calculating velocity-based fall damage | Override damage multiplier/distance |
+| `FallDamageCalculationEvent` | Yes | During velocity-based fall damage | Override damage multiplier/distance |
 
 ### GravityImmunityEvent
 
-Fired before the `isGravityImmune()` check. Cancel to force-skip the immunity check, or use `setImmune()` to override the result.
+Fired before `isGravityImmune()`. Cancel to force-skip the check, or `setImmune()` to override.
 
 ```java
 NeoForge.EVENT_BUS.addListener(GravityImmunityEvent.class, event -> {
-    if (event.getEntity() instanceof Player && isKnockbacking) {
+    if (event.getEntity() instanceof Player player && player.isShiftKeyDown()) {
         event.setImmune(true);
     }
 });
@@ -25,34 +29,31 @@ NeoForge.EVENT_BUS.addListener(GravityImmunityEvent.class, event -> {
 
 ### GravityApplicationEvent
 
-Fired before gravity offset is applied. Cancel to skip gravity entirely. Use `setOffset()` to change the strength.
+Fired before gravity is applied. Cancel to skip entirely. Use `setOffset()` to change strength.
 
 ```java
 NeoForge.EVENT_BUS.addListener(GravityApplicationEvent.class, event -> {
-    // Double the gravity offset
     event.setOffset(event.getOffset() * 2);
-    // Or cancel for a specific entity
+    // or cancel entirely:
     if (event.getEntity().hasCustomName()) event.setCanceled(true);
 });
 ```
 
-Convenience getters: `getVelocity()` (delta movement) and `getPosition()`.
+Convenience getters: `getVelocity()` (entity delta movement), `getPosition()`.
 
-### GravityAppliedEvent (v1.0.8+)
+### GravityAppliedEvent
 
-Non-cancellable. Fired after `setDeltaMovement` applies the gravity offset. Useful for visual effects or logging.
+Non-cancellable. Fired after `setDeltaMovement` applies the gravity offset.
 
 ```java
 NeoForge.EVENT_BUS.addListener(GravityAppliedEvent.class, event -> {
-    // React to gravity being applied
-    double appliedOffset = event.getOffset();
-    // spawn particles, play sounds, etc.
+    spawnParticles(event.getEntity());
 });
 ```
 
 ### FallDamageCalculationEvent
 
-Fired when computing velocity-based fall damage. Cancel to prevent damage, or override damage multiplier and distance.
+Fired when computing velocity-based fall damage in Velocity-Based mode.
 
 ```java
 NeoForge.EVENT_BUS.addListener(FallDamageCalculationEvent.class, event -> {
@@ -60,26 +61,104 @@ NeoForge.EVENT_BUS.addListener(FallDamageCalculationEvent.class, event -> {
 });
 ```
 
+---
+
 ## EndlessGravityAPI
 
-```java
-// Check immunity via tag
-boolean immune = EndlessGravityAPI.isGravityImmune(entity);
+Full class: `dinner.dev.endless_gravity.EndlessGravityAPI`
 
-// Config value access (read-only)
+### Dimension checks
+
+```java
+// Is this entity's dimension affected by End/Sable low gravity?
+boolean inEndOrSable = EndlessGravityAPI.isEndOrSable(entity);
+
+// Is this the Overworld or a Sable sub-level with atmosphere
+boolean isOverworldOrSable = EndlessGravityAPI.isOverworldOrSable(level);
+```
+
+### Gravity immunity
+
+```java
+boolean immune = EndlessGravityAPI.isGravityImmune(entity);
+```
+Checks the `endless_gravity:gravity_immune` entity type tag.
+
+### Layer constants
+
+```java
+int BASE = EndlessGravityAPI.BASE;           // 64
+int TROPOPAUSE = EndlessGravityAPI.TROPOPAUSE; // 400
+int STRATOPAUSE = EndlessGravityAPI.STRATOPAUSE; // 900
+int MESOPAUSE = EndlessGravityAPI.MESOPAUSE;   // 1200
+int KARMAN_LINE = EndlessGravityAPI.KARMAN_LINE; // 1800
+int SPACE = EndlessGravityAPI.SPACE;         // 2500
+int SPACE_DEEP = EndlessGravityAPI.SPACE_DEEP; // 3500
+```
+
+### Atmosphere queries
+
+```java
+// Get the entity's real Y, handling Sable sub-level projection
+double realY = EndlessGravityAPI.getRealY(entity);
+
+// Atmosphere progress 0→1 from BASE to SPACE_DEEP (Y=64 to 3500)
+double progress = EndlessGravityAPI.getAtmosphereProgress(y);
+
+// Vertical gravity offset at a given Y (0 at BASE, config max at SPACE_DEEP)
+double offset = EndlessGravityAPI.getAtmosphereOffset(y);
+
+// Drag compensation factor (1.0 = vanilla, up to 1/0.91 at space)
+double drag = EndlessGravityAPI.getAtmosphereDrag(y);
+
+// Muffle gains at a given Y
+double muffleGain = EndlessGravityAPI.getAtmosphereMuffleGain(y);
+double muffleGainHF = EndlessGravityAPI.getAtmosphereMuffleGainHF(y);
+
+// Temperature progress 0→1 from BASE to STRATOPAUSE (peaks cold at 900)
+double temp = EndlessGravityAPI.getTemperatureProgress(y);
+
+// Oxygen progress 0→1 from BASE to KARMAN_LINE (vacuum at 1800)
+double oxygen = EndlessGravityAPI.getOxygenProgress(y);
+```
+
+### Config access
+
+```java
 double playerOffset = EndlessGravityAPI.getPlayerGravityOffset();
 double itemOffset = EndlessGravityAPI.getItemGravityOffset();
-boolean playerEnabled = EndlessGravityAPI.isPlayerGravityEnabled();
-int fallDamageMode = EndlessGravityAPI.getFallDamageMode();
+double arrowOffset = EndlessGravityAPI.getArrowGravityOffset();
+double thrownOffset = EndlessGravityAPI.getThrownGravityOffset();
+double blockOffset = EndlessGravityAPI.getBlockGravityOffset();
+double particleMultiplier = EndlessGravityAPI.getParticleMultiplier();
 
-// Overworld layer progress (0.0 to 1.0)
-double progress = EndlessGravityAPI.getOverworldLayerProgress(level, y);
+boolean playerEnabled = EndlessGravityAPI.isPlayerGravityEnabled();
+boolean itemEnabled = EndlessGravityAPI.isItemGravityEnabled();
+boolean arrowEnabled = EndlessGravityAPI.isArrowGravityEnabled();
+boolean thrownEnabled = EndlessGravityAPI.isThrownGravityEnabled();
+boolean blockEnabled = EndlessGravityAPI.isBlockGravityEnabled();
+
+int fallDamageMode = EndlessGravityAPI.getFallDamageMode();
+double fallDamageMinVelocity = EndlessGravityAPI.getFallDamageMinVelocity();
+double fallDamageVelocityScale = EndlessGravityAPI.getFallDamageVelocityScale();
 ```
+
+### Sable sub-level helper
+
+```java
+// For a Sable sub-level entity, get the origin Y of that sub-level.
+// Returns the entity's current Y if not in a Sable dimension.
+double originY = EndlessGravityAPI.getSubLevelOriginY(entity);
+```
+
+---
 
 ## Config Sync
 
-All gameplay-affecting config values (`ConfigSyncPayload`) are automatically sent from the server to the client on player login via `PacketDistributor.sendToPlayer()`. No addon action needed.
+All gameplay-affecting config values are automatically synced from server to client on login via `ConfigSyncPayload`.
 
 - **Server side**: uses the server's config file
 - **Client side**: overrides local config with server values on login
-- **Client-only settings** (audio filter gain, muffling) remain local
+- **Client-only** settings (audio filter gains) remain local
+
+Addons can read `Config.COMMON` directly (fields are `ConfigValue<?>`) or use the `EndlessGravityAPI` convenience getters which always return the effective (server-synced) value.

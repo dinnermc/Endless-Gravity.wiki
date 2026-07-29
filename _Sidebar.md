@@ -1,4 +1,5 @@
 - [[Home]]
 - [[Configuration]]
+- [[Atmosphere Layers]]
 - [[Addon API]]
 - [[Sable Integration]]
