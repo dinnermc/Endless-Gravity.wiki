@@ -1,47 +1,31 @@
-All settings are accessible from the NeoForge mod list.
+# Configuration
 
-## Gravity
+Open the mod settings from the NeoForge mod list. All values can be toggled and adjusted per-option.
+
+## The End
 
 | Setting | Default | Description |
 |---|---|---|
-| Player Gravity | ON | Toggle player gravity |
 | Player Gravity Offset | 0.055 | Upward force per tick. Higher = less gravity |
-| Item Gravity | ON | Toggle item gravity |
-| Item Gravity Offset | 0.025 | Upward force for items |
-| Arrow Gravity | ON | Toggle arrow/trident gravity |
-| Arrow Gravity Offset | 0.03 | Upward force for arrows |
-| Thrown Projectile Gravity | ON | Toggle thrown projectile gravity |
-| Thrown Projectile Offset | 0.018 | Upward force for thrown projectiles |
-| Falling Block Gravity | ON | Toggle falling block gravity (sand, gravel, anvils, dragon eggs) |
-| Falling Block Offset | 0.035 | Upward force for falling blocks |
-
-## Effects
-
-| Setting | Default | Description |
-|---|---|---|
-| Particle Gravity | ON | Toggle particle gravity reduction |
+| Item Gravity Offset | 0.025 | Upward force per tick for items |
+| Arrow Gravity Offset | 0.03 | Upward force per tick for arrows/tridents |
+| Thrown Projectile Offset | 0.018 | Upward force per tick for thrown projectiles |
+| Falling Block Offset | 0.035 | Upward force per tick for sand, gravel, anvils, dragon eggs |
 | Particle Multiplier | 0.3 | 0 = no gravity, 1 = vanilla |
-| Audio Filter | ON | Toggle low-pass audio filter |
-| Filter Volume | 0.4 | Lower = more muffled |
-| Filter High Frequencies | 0.3 | Lower = less high-frequency sound |
+| Fall Damage Mode | Velocity-Based | Normal / Disabled / Velocity-Based |
+| Audio Filter Gain | 0.4 | Low-pass filter volume (lower = more muffled) |
+| Audio Filter Gain HF | 0.3 | Low-pass filter high-frequency volume |
 
-## Gameplay
-
-| Setting | Default | Description |
-|---|---|---|
-| Fall Damage Mode | Disabled | Normal / Disabled / Velocity-Based |
-| Velocity Damage Scale | 1.0 | Damage per unit of velocity (mode 2) |
-| Min Velocity Threshold | 0.6 | Minimum velocity before damage applies (mode 2) |
-
-## Sable Integration
-
-Requires [Sable](https://modrinth.com/mod/sable) to be installed.
+## Overworld Layers
 
 | Setting | Default | Description |
 |---|---|---|
-| Sable Gravity (Y) | -4.0 | Gravity Y value. More negative = stronger pull |
-| Sable Pressure | 0.0 | Pressure value. 0 = no pressure |
-| Sable Drag | 0.05 | Air resistance. 0 = no drag |
-| Datapack Priority | 1001 | Must be > 1000 to override Sable defaults |
+| Enable Overworld Gravity | false | Enable layered gravity above a Y threshold |
+| Start Y | 1000 | Y level where layers begin |
+| Layer Height | 500 | Blocks per layer |
+| Max Layers | 4 | Maximum layers before plateau |
+| Force Per Layer | 0.02 | Continuous upward force per layer (clamped to 0.08) |
+| Muffle Gain | 0.2 | Low-pass gain at max layers (interpolated from 1.0 at ground) |
+| Muffle Gain HF | 0.1 | Low-pass high-frequency gain at max layers |
 
-> **Note**: Sable changes require restarting the world to apply.
+> All gameplay-affecting config values are synced from server to client on login.
