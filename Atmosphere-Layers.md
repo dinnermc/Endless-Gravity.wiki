@@ -1,61 +1,71 @@
 # Atmosphere Layers
 
-When `Atmosphere Enabled` is on, the Overworld (and Sable Overworld sub-levels) use a realistic layered atmosphere system. Each property is interpolated linearly between layer boundaries.
+The Overworld (and Sable sub-levels) use a single configurable **pressure curve** instead of hardcoded layer constants. Every atmosphere system — gravity, muffling, temperature, oxygen, and the Sable datapack — derives from the same curve.
 
-## Layer Boundaries
+## Pressure
 
-| Layer | Y | Description |
-|---|---|---|
-| **Base** | 64 | Sea level. Atmosphere begins here |
-| **Tropopause** | 400 | End of troposphere |
-| **Stratopause** | 900 | End of stratosphere; coldest point at night |
-| **Mesopause** | 1200 | Mesosphere ends |
-| **Kármán Line** | 1800 | Conventional edge of space |
-| **Space** | 2500 | Deep space begins |
-| **Deep Space** | 3500 | Maximum effect plateau |
+Pressure is defined by 8 configurable `altitude:pressure` pairs (see [[Configuration]]). Pressure 1.0 means full atmosphere, 0.0 means vacuum. Between points the curve is interpolated linearly; above the last point it stays at 0.0.
 
-## Gravity
+**Default curve:**
 
-At Y=64 (Base) the gravity offset is 0 (vanilla gravity). As you ascend, a configurable upward force is added linearly up to `Gravity Max` (default 0.07) at Y=3500 (Deep Space).
+| Altitude (Y) | Pressure |
+|---|---|
+| -64 | 1.25 |
+| 64 | 1.0 |
+| 400 | 0.5 |
+| 900 | 0.2 |
+| 1200 | 0.08 |
+| 1800 | 0.01 |
+| 2500 | 0.001 |
+| 3500 | 0.0 |
+
+**Progress** is the inverse of pressure, normalized so it ramps from 0.0 (full atmosphere at the base, Y=64) to 1.0 (vacuum):
 
 ```
-offset(y) = atmosphereProgress(y) × configGravityMax
+progress(y) = 1 - pressure(y)   (clamped to 0..1)
 ```
 
-This means at Y=1800 (Kármán Line) you get roughly half the maximum offset, and at Y=3500 you get full zero-gravity lift.
+## Derived Systems
 
-## Drag (Inertia)
+All systems use `progress(y)` as their single input:
 
-Minecraft applies air drag every tick, multiplying velocity by ~0.91 (horizontal) and ~0.98 (vertical). This causes entities to slow down even in empty space.
+### Gravity
 
-Endless Gravity compensates by dividing velocity by the same factor **after** each tick, producing true Newtonian inertia. The compensation ramps linearly from 0% at Y=64 to 100% at Y=1800 (Kármán Line).
+```
+offset(y) = progress(y) × Max Gravity Offset (default 0.08)
+```
 
-Above the Kármán Line there is **zero drag** — entities maintain their velocity indefinitely.
+At Y=64 the offset is 0 (vanilla gravity); at Y=3500 you get the full upward force. The `Entity Gravity` toggle controls whether this applies to entities; the offset is also exposed to addons and Sable.
 
-## Muffling
+### Muffling
 
-The low-pass audio filter interpolates from clear (gain=1.0, gainHF=1.0) at Y=64 to fully muffled at Y=3500 using config values:
+The low-pass audio filter interpolates from clear (gain=1.0, gainHF=1.0) at full pressure to the configured values at vacuum:
 
-- `Muffle Gain` (default 0.1) — overall volume of the filter
-- `Muffle Gain HF` (default 0.05) — high-frequency attenuation
+```
+muffleGain(y)  = 1 - progress(y) × (1 - Muffle Gain)       (default Muffle Gain 0.01)
+muffleGainHF(y) = 1 - progress(y) × (1 - Muffle Gain HF)   (default Muffle Gain HF 0.005)
+```
 
-## Temperature
+### Temperature
 
-When `Temperature Enabled` is on, the player takes freezing damage above the stratopause. Temperature progress follows a peak curve:
+When `Enable Temperature` is on, the player accumulates freeze (ice overlay) as pressure drops. Temperature progress equals the atmosphere progress — comfortable at full pressure, maximum freeze in vacuum.
 
-- Y=64 to Y=900: temperature drops linearly (freezing increases)
-- Y=900 to Y=3500: temperature stays at maximum cold
+```
+temperatureProgress(y) = progress(y)
+```
 
-## Oxygen
+Freeze damage is applied every `Freeze Interval` ticks (default 20).
 
-When `Oxygen Enabled` is on, the player takes suffocation damage when oxygen is depleted. Oxygen progress:
+### Oxygen
 
-- Y=64: 100% oxygen
-- Y=64 to Y=1800: oxygen decreases linearly
-- Y=1800+ (Kármán Line): **vacuum** — no oxygen
+When `Enable Oxygen` is on, players in thin air take suffocation damage unless wearing the Stellar Helmet + Chestplate. Oxygen progress also equals the atmosphere progress:
 
-The player's air supply depletes, dealing suffocation damage. Armor or potions do not protect against this.
+```
+oxygenProgress(y) = progress(y)
+```
+
+The Stellar chestplate tank drains at `Oxygen Rate` units per second while breathing thin air, and recharges at `Recharge Rate` per second at full pressure. Without the suit, the player's air bar depletes with a gradual suffocation effect (`Suffocation Fade Ticks`).
 
 ## Real Y Projection (Sable Sub-levels)
 
-Sable sub-levels exist at their own local Y coordinates. Endless Gravity uses Sable's API to project sub-level coordinates to the global Overworld Y, so atmosphere physics work correctly in Sable sub-levels at any altitude.
+Sable sub-levels use their own local Y coordinates. Endless Gravity projects sub-level coordinates to the global Overworld Y (`EndlessGravityAPI.getRealY`) so the pressure curve applies correctly inside Sable sub-levels at any altitude.

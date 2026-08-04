@@ -1,4 +1,6 @@
-This guide covers creating mods that extend Endless Gravity's mechanics.
+# Addon Development
+
+Guide for mods that extend Endless Gravity's mechanics. Since 1.1.0 the mod exposes a static API (`EndlessGravityAPI`) and datapack tags instead of cancellable events.
 
 ## Use Cases
 
@@ -6,59 +8,13 @@ This guide covers creating mods that extend Endless Gravity's mechanics.
 - **Armor** that makes the wearer immune to gravity
 - **Items** that interact with low-gravity physics
 - **Custom entities** that float or behave differently in The End
-- **Potions/effects** that modify gravity for the player
+- **Custom dimensions** that reuse the atmosphere pressure curve
 
 ## Examples
 
-### Levitation Boots Enchantment
+### Gravity Immune Entity (datapack)
 
-Cancel gravity for players wearing boots with this enchantment:
-
-```java
-@SubscribeEvent
-public void onGravity(GravityApplicationEvent event) {
-    if (!(event.getEntity() instanceof Player player)) return;
-
-    ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-    int level = EnchantmentHelper.getItemEnchantmentLevel(MY_LEVITATION, boots);
-    if (level > 0) {
-        event.setCanceled(true);
-    }
-}
-```
-
-### Gravity Amplifier Spell
-
-Double gravity for targets under a debuff:
-
-```java
-@SubscribeEvent
-public void onGravity(GravityApplicationEvent event) {
-    if (event.getEntity().hasEffect(MY_WEAKNESS)) {
-        event.setOffset(event.getOffset() * 2.0);
-    }
-}
-```
-
-### Feather Falling Override
-
-Reduce velocity-based fall damage for specific armor:
-
-```java
-@SubscribeEvent
-public void onFallDamage(FallDamageCalculationEvent event) {
-    ItemStack chest = event.getPlayer().getItemBySlot(EquipmentSlot.CHEST);
-    if (chest.is(MY_GLIDER_ITEM)) {
-        event.setDamageMultiplier(0.2F);
-    }
-}
-```
-
-### Gravity Immune Entity
-
-Make a custom entity ignore gravity via datapack:
-
-Create `data/mymod/tags/entity/gravity_immune.json`:
+Make a custom entity ignore low gravity in The End via a datapack tag — create `data/mymod/tags/entity/gravity_immune.json` (with `endless_gravity` as a dependency):
 
 ```json
 {
@@ -69,29 +25,58 @@ Create `data/mymod/tags/entity/gravity_immune.json`:
 }
 ```
 
-### Custom Dimension Support
-
-Apply gravity effects to your own dimension by checking the tag:
+Or check the tag at runtime:
 
 ```java
-@SubscribeEvent
-public void onEntityTick(EntityTickEvent.Pre event) {
-    Entity entity = event.getEntity();
-    Level level = entity.level();
+boolean immune = EndlessGravityAPI.isGravityImmune(entity);
+```
 
-    // Apply custom gravity to your dimension
-    if (level.dimension() == MY_CUSTOM_DIMENSION) {
-        entity.setDeltaMovement(
-            entity.getDeltaMovement().add(0, 0.03, 0)
-        );
-    }
+### Read Atmosphere State
+
+React to the pressure curve for your own mechanics (e.g., a magic spell that strengthens with altitude):
+
+```java
+double progress = EndlessGravityAPI.getAtmosphereProgress(player.getY());
+if (progress > 0.5) {
+    // in the upper atmosphere — boost your effect
 }
+```
+
+### Reuse the Real Y Projection
+
+If your mod works inside Sable sub-levels, project coordinates to global space:
+
+```java
+double globalY = EndlessGravityAPI.getRealY(entity);
+```
+
+### Custom Dimension Gravity
+
+Apply gravity yourself for a custom dimension — Endless Gravity only affects The End (low gravity) and the Overworld/Sable (atmosphere):
+
+```java
+NeoForge.EVENT_BUS.addListener(EntityTickEvent.Pre.class, event -> {
+    Entity entity = event.getEntity();
+    if (entity.level().dimension() == MY_CUSTOM_DIMENSION) {
+        entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.03, 0));
+    }
+});
+```
+
+### Read Synced Config Values
+
+Read the effective (server-synced) config values from `Config.COMMON`:
+
+```java
+import dinner.dev.endless_gravity.Config;
+
+double maxGravity = Config.COMMON.atmosphereGravityMax.get();
+double endOffset  = Config.COMMON.playerGravityOffset.get();
 ```
 
 ## Tips
 
-- Subscribe to events with `@SubscribeEvent` on the NeoForge event bus
-- Use `EndlessGravityAPI.isGravityEnabled(level)` to check if the entity is in The End
-- Use `EndlessGravityAPI.isGravityImmune(entity)` to check the tag
-- Events are fired on the main thread — no async concerns
-- The `GravityApplicationEvent` is fired for both players and non-player entities
+- `EndlessGravityAPI` methods are safe to call on any thread; they never touch the config screen
+- All API reads are cheap — they are pure lookups against the configured curve
+- Add `endless_gravity` to your `neoforge.mods.toml` dependencies if you compile against the API
+- The `gravity_immune` tag is an entity **type** tag — immunity is per entity type, not per instance

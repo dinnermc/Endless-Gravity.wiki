@@ -1,57 +1,73 @@
 # Configuration
 
-Open the mod settings from the NeoForge mod list. All gameplay-affecting values are synced from server to client on login.
+Open the mod settings from the NeoForge mod list (*Mods → Endless Gravity → Config*). The screen uses Cloth Config (bundled via Jar-in-Jar) with four tabs: **All**, **The End**, **Overworld**, and **General**. Entries are color-coded (white = primary, gray = secondary, blue = subcategory headers, amber = requires restart) and each can be reset individually.
 
----
-
-## Atmosphere (Overworld & Sable Overworld)
-
-Controls the layered atmospheric system above Y=64. Disable to use only End/Sable gravity in these dimensions.
-
-| Setting | Default | Range | Description |
-|---|---|---|---|
-| Atmosphere Enabled | `false` | toggle | Enable layered atmosphere physics (gravity, drag, muffling, temperature, oxygen) |
-| Gravity Max | `0.07` | 0–0.2 | Maximum upward gravity offset at space (Y ≥ 3500). Interpolated from 0 at Y=64 |
-| Muffle Gain | `0.1` | 0–1 | Low-pass filter volume at space (interpolated from 1.0 at Y=64) |
-| Muffle Gain HF | `0.05` | 0–1 | Low-pass filter high-frequency gain at space |
-| Drag | `1.0` | 0–2 | Drag compensation strength. 0 = no compensation (full vanilla drag), 1 = full compensation at space, >1 = overdrive |
-| Temperature Enabled | `true` | toggle | Apply freezing damage above the stratopause (Y=900) |
-| Oxygen Enabled | `true` | toggle | Apply suffocation above the Kármán line (Y=1800) |
-
-**Layer boundaries** (interpolated linearly between each pair):
-
-| Layer | Y level | Description |
-|---|---|---|
-| Base | 64 | Sea level; atmosphere begins here |
-| Tropopause | 400 | End of troposphere |
-| Stratopause | 900 | End of stratosphere; temperature peaks here |
-| Mesopause | 1200 | Coldest point |
-| Kármán Line | 1800 | Edge of space; oxygen ends, drag reaches zero |
-| Space | 2500 | Full space environment |
-| Deep Space | 3500 | Maximum effect plateau |
+All gameplay-affecting values are synced from server to client on login.
 
 ---
 
 ## The End
 
-| Setting | Default | Description |
-|---|---|---|
-| Player Gravity Offset | `0.055` | Upward force per tick for players |
-| Item Gravity Offset | `0.025` | Upward force per tick for dropped items |
-| Arrow Gravity Offset | `0.03` | Upward force per tick for arrows/tridents |
-| Thrown Projectile Offset | `0.018` | Upward force per tick for other projectiles |
-| Falling Block Offset | `0.035` | Upward force per tick for sand, gravel, anvils, dragon eggs |
-| Particle Multiplier | `0.3` | 0 = no particle gravity, 1 = vanilla |
-| Fall Damage Mode | `Velocity-Based` | `Normal` / `Disabled` / `Velocity-Based` |
-| Audio Filter Gain | `0.4` | Low-pass filter volume (lower = more muffled) |
-| Audio Filter Gain HF | `0.3` | Low-pass filter high-frequency volume |
+| Setting | Default | Range | Description |
+|---|---|---|---|
+| End Gravity | `ON` | toggle | Master toggle for low gravity in The End (and Sable dimensions) |
+| Player Gravity Offset | `0.055` | 0–0.07 | Upward force per tick for players |
+| Item Gravity Offset | `0.025` | 0–0.035 | Upward force per tick for dropped items |
+| Arrow Gravity Offset | `0.03` | 0–0.04 | Upward force per tick for arrows/tridents |
+| Thrown Projectile Offset | `0.018` | 0–0.025 | Upward force per tick for thrown projectiles |
+| Falling Block Offset | `0.035` | 0–0.1 | Upward force per tick for sand, gravel, anvils, dragon eggs |
+| Particle Gravity Multiplier | `0.3` | 0–1 | 0 = no particle gravity, 1 = vanilla |
+| Audio Filter Gain | `0.1` | 0–1 | Low-pass filter volume in The End (lower = more muffled) |
+| Audio Filter Gain HF | `0.05` | 0–1 | Low-pass filter high-frequency volume |
 
-**Fall Damage — Velocity-Based mode settings:**
+The audio filter settings require a restart (marked in amber).
 
-| Setting | Default | Description |
-|---|---|---|
-| Fall Damage Min Velocity | `0.5` | Minimum vertical velocity to take damage |
-| Fall Damage Velocity Scale | `2.0` | Damage = velocity × scale |
+---
+
+## General
+
+| Setting | Default | Range | Description |
+|---|---|---|---|
+| Fall Damage Mode | `Velocity-Based` | Normal / Disabled / Velocity-Based | Applies in both The End and the Overworld |
+| Fall Damage Velocity Scale | `1.0` | 0.1–10 | Damage = velocity × scale (Velocity-Based mode) |
+| Fall Damage Min Velocity | `0.6` | 0–5 | Minimum fall velocity before damage applies |
+
+---
+
+## Overworld
+
+Controls the atmospheric system above Y 64 (and in Sable sub-levels).
+
+| Setting | Default | Range | Description |
+|---|---|---|---|
+| Enable Atmosphere | `ON` | toggle | Master toggle for Overworld space physics |
+| Entity Gravity | `ON` | toggle | Apply the pressure-curve gravity to entities |
+| Max Gravity Offset | `0.08` | 0–0.2 | Upward force at full vacuum (progress × max) |
+| Muffle Gain | `0.01` | 0–1 | Low-pass gain at full vacuum (interpolated from 1.0 at ground) |
+| Muffle Gain HF | `0.005` | 0–1 | Low-pass high-frequency gain at full vacuum |
+| Atmosphere Layers | 8 pairs | `altitude:pressure` list | The pressure curve, see [[Atmosphere Layers]] |
+| Enable Temperature | `ON` | toggle | Freezing (ice overlay) as pressure drops |
+| Freeze Interval | `20` | 1–200 | Ticks between freeze damage applications |
+| Enable Oxygen | `ON` | toggle | Suffocation in thin air without a Stellar Suit |
+| Oxygen Rate | `8` | 1–100 | Air units consumed per second at altitude |
+| Tank Capacity | `1000` | 50–5000 | Stellar chestplate oxygen tank capacity |
+| Recharge Rate | `5` | 1–200 | Tank recharges per second at full pressure |
+| Suffocation Fade Ticks | `100` | 20–600 | Oxygen level at which suffocation begins to fade in |
+
+**Default pressure curve** (`altitude:pressure`):
+
+| Altitude (Y) | Pressure |
+|---|---|
+| -64 | 1.25 |
+| 64 | 1.0 |
+| 400 | 0.5 |
+| 900 | 0.2 |
+| 1200 | 0.08 |
+| 1800 | 0.01 |
+| 2500 | 0.001 |
+| 3500 | 0.0 |
+
+Pressure 1.0 = full atmosphere, 0.0 = vacuum. All values between points are interpolated linearly.
 
 ---
 
@@ -59,31 +75,29 @@ Controls the layered atmospheric system above Y=64. Disable to use only End/Sabl
 
 Shown when [Sable](https://modrinth.com/mod/sable) is installed.
 
-### Overworld Dimension
-
-| Setting | Default | Description |
-|---|---|---|
-| Overworld | enabled | Generate `sable:overworld` dimension physics |
-| Gravity Y | `-4.0` | Downward pull (more negative = stronger) |
-| Pressure Function | auto | Matches all 8 atmosphere layers |
-| Drag Terrain | `0.0` | Drag near terrain |
-| Drag Space | `0.0` | Drag in space |
-| Datapack Priority | `1001` | Must exceed Sable's 1000 to override |
-
 ### End Dimension
 
 | Setting | Default | Description |
 |---|---|---|
 | The End | enabled | Generate `sable:the_end` dimension physics |
-| Gravity Y | `-4.0` | Downward pull |
-| Pressure | `0.0` | 0 = no pressure |
+| Gravity Y | `-4.0` | Downward pull (more negative = stronger) |
+| Pressure | `0.0` | Vacuum |
 | Drag | `0.05` | Air resistance |
-| Datapack Priority | `1001` | Must exceed Sable's 1000 to override |
+| Datapack Priority | `9999` | Overrides Sable's built-in 1000 |
 
-> **Note:** Sable reads datapack values at world load. Changes require a restart or `/reload`.
+### Overworld Dimension
+
+| Setting | Default | Description |
+|---|---|---|
+| Overworld | enabled | Generate `sable:overworld` dimension physics |
+| Gravity Y | `-4.0` | Downward pull |
+| Pressure Function | auto | Generated from all 8 atmosphere layers |
+| Datapack Priority | `2000` | Overrides Sable's built-in 1000 |
+
+> **Note:** Sable reads datapack values at world load. Changing Sable settings on the config screen regenerates the datapack; changing values in-game requires a restart or `/reload`.
 
 ---
 
 ## Config Sync
 
-All settings in **Atmosphere** and **The End** sections are synced from server to client on login. Client-only settings (audio filter gains) remain local.
+All gameplay-affecting settings (End gravity, fall damage, atmosphere, temperature, oxygen) are synced from server to client on login via `ConfigSyncPayload`. Client-only settings (audio filter gains, particle multiplier, oxygen recharge rate) and the Sable datapack settings remain local. Addons can read `Config.COMMON` directly — gameplay values are always the server-synced ones after login.
