@@ -42,12 +42,12 @@ Controls the atmospheric system above Y 64 (and in Sable sub-levels).
 |---|---|---|---|
 | Enable Atmosphere | `ON` | toggle | Master toggle for Overworld space physics |
 | Entity Gravity | `ON` | toggle | Apply the pressure-curve gravity to entities |
-| Max Gravity Offset | `0.08` | 0–0.2 | Upward force at full vacuum (progress × max) |
+| Max Gravity Offset | `0.075` | 0–0.2 | Upward force at full vacuum (progress × max) — keep slightly below vanilla 0.08 so a tiny residual pull remains instead of zero-G |
 | Muffle Gain | `0.01` | 0–1 | Low-pass gain at full vacuum (interpolated from 1.0 at ground) |
 | Muffle Gain HF | `0.005` | 0–1 | Low-pass high-frequency gain at full vacuum |
 | Atmosphere Layers | 8 pairs | `altitude:pressure` list | The pressure curve, see [[Atmosphere Layers]] |
 | Enable Temperature | `ON` | toggle | Freezing (ice overlay) as pressure drops |
-| Freeze Interval | `20` | 1–200 | Ticks between freeze damage applications |
+| Freeze Interval | `20` | 1–200 | Ticks between freeze damage ticks — damage scales with altitude and time spent exposed |
 | Enable Oxygen | `ON` | toggle | Suffocation in thin air (progress ≥ 0.5, ~Y 400+) without a Stellar Suit |
 | Oxygen Rate | `8` | 1–100 | Air units consumed per second at altitude |
 | Tank Capacity | `1000` | 50–5000 | Stellar chestplate oxygen tank capacity |

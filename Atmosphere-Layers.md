@@ -32,10 +32,10 @@ All systems use `progress(y)` as their single input:
 ### Gravity
 
 ```
-offset(y) = progress(y) × Max Gravity Offset (default 0.08)
+offset(y) = progress(y) × Max Gravity Offset (default 0.075)
 ```
 
-At Y=64 the offset is 0 (vanilla gravity); at Y=3500 you get the full upward force. The `Entity Gravity` toggle controls whether this applies to entities; the offset is also exposed to addons and Sable.
+At Y=64 the offset is 0 (vanilla gravity); at Y=3500 you get the full upward force. The default keeps a small residual pull (below the vanilla 0.08 per-tick gravity) so motion still slows instead of drifting at perfect zero-G. The `Entity Gravity` toggle controls whether this applies to entities; the offset is also exposed to addons and Sable.
 
 ### Muffling
 
@@ -54,7 +54,7 @@ When `Enable Temperature` is on, the player accumulates freeze (ice overlay) as 
 temperatureProgress(y) = progress(y)
 ```
 
-Freeze damage is applied every `Freeze Interval` ticks (default 20).
+Freeze damage is applied every `Freeze Interval` ticks (default 20), scaling with altitude **and** time spent exposed — the longer a player lingers in the cold, the harder each burst hits. Only the Stellar Suit stops it.
 
 ### Oxygen
 
