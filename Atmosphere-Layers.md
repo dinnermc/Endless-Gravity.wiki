@@ -58,13 +58,13 @@ Freeze damage is applied every `Freeze Interval` ticks (default 20).
 
 ### Oxygen
 
-When `Enable Oxygen` is on, players in thin air take suffocation damage unless wearing the Stellar Helmet + Chestplate. Oxygen progress also equals the atmosphere progress:
+When `Enable Oxygen` is on, players in genuinely thin air (atmosphere progress ≥ 0.5, roughly Y 400+ with the default curve) take suffocation damage unless wearing the Stellar Helmet + Chestplate. The threshold keeps the troposphere breathable so elevated respawn points never cause a death loop.
 
 ```
 oxygenProgress(y) = progress(y)
 ```
 
-The Stellar chestplate tank drains at `Oxygen Rate` units per second while breathing thin air, and recharges at `Recharge Rate` per second at full pressure. Without the suit, the player's air bar depletes with a gradual suffocation effect (`Suffocation Fade Ticks`).
+The Stellar chestplate tank drains at `Oxygen Rate` units per second while breathing thin air, and recharges at `Recharge Rate` per second at full pressure. Without the suit, thin air applies a gradual suffocation overlay (`Suffocation Fade Ticks`) and then drowning damage.
 
 ## Real Y Projection (Sable Sub-levels)
 

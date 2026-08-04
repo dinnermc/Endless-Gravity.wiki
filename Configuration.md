@@ -48,7 +48,7 @@ Controls the atmospheric system above Y 64 (and in Sable sub-levels).
 | Atmosphere Layers | 8 pairs | `altitude:pressure` list | The pressure curve, see [[Atmosphere Layers]] |
 | Enable Temperature | `ON` | toggle | Freezing (ice overlay) as pressure drops |
 | Freeze Interval | `20` | 1–200 | Ticks between freeze damage applications |
-| Enable Oxygen | `ON` | toggle | Suffocation in thin air without a Stellar Suit |
+| Enable Oxygen | `ON` | toggle | Suffocation in thin air (progress ≥ 0.5, ~Y 400+) without a Stellar Suit |
 | Oxygen Rate | `8` | 1–100 | Air units consumed per second at altitude |
 | Tank Capacity | `1000` | 50–5000 | Stellar chestplate oxygen tank capacity |
 | Recharge Rate | `5` | 1–200 | Tank recharges per second at full pressure |
