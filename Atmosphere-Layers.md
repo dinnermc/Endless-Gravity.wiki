@@ -48,13 +48,15 @@ muffleGainHF(y) = 1 - progress(y) × (1 - Muffle Gain HF)   (default Muffle Gain
 
 ### Temperature
 
-When `Enable Temperature` is on, the player accumulates freeze (ice overlay) as pressure drops. Temperature progress equals the atmosphere progress — comfortable at full pressure, maximum freeze in vacuum.
+When `Enable Temperature` is on, the player accumulates freeze (ice overlay) as pressure drops. Freezing only starts above atmosphere progress ≥ 0.5 (roughly Y 400+ with the default curve, same threshold as suffocation) and is remapped so it begins at 0 exactly there, ramping to max at deep space — the troposphere stays frost-free.
 
 ```
-temperatureProgress(y) = progress(y)
+freezeProgress(y) = (progress(y) - 0.5) / 0.5   (only when progress ≥ 0.5, 0 otherwise)
 ```
 
 Freeze damage is applied every `Freeze Interval` ticks (default 20), scaling with altitude **and** time spent exposed — the longer a player lingers in the cold, the harder each burst hits. Only the Stellar Suit stops it.
+
+In **The End** the same effects apply at constant full intensity at every altitude (the dimension has no pressure curve — it is always vacuum).
 
 ### Oxygen
 
@@ -65,6 +67,10 @@ oxygenProgress(y) = progress(y)
 ```
 
 The Stellar chestplate tank drains at `Oxygen Rate` units per second while breathing thin air, and recharges at `Recharge Rate` per second at full pressure. Without the suit, thin air applies a gradual suffocation overlay (`Suffocation Fade Ticks`) and then drowning damage.
+
+## The End
+
+The End has no atmosphere curve: it is a **full vacuum at every altitude**. Both `Enable Temperature` and `Enable Oxygen` apply there at constant maximum intensity — freezing and suffocation work anywhere in the dimension regardless of Y. The Stellar Suit still protects (helmet + chestplate for breathing), but the tank can never recharge inside The End since there is no atmospheric pressure to pull oxygen from.
 
 ## Real Y Projection (Sable Sub-levels)
 

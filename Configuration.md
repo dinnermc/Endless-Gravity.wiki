@@ -22,6 +22,8 @@ All gameplay-affecting values are synced from server to client on login.
 
 The audio filter settings require a restart (marked in amber).
 
+**The End is a full vacuum** at every altitude: `Enable Temperature` and `Enable Oxygen` (from the Overworld section) also apply there as constant max intensity — players freeze and suffocate anywhere in The End unless wearing the Stellar Suit, and the oxygen tank drains without ever recharging (there is no atmosphere to recharge from).
+
 ---
 
 ## General
@@ -46,7 +48,7 @@ Controls the atmospheric system above Y 64 (and in Sable sub-levels).
 | Muffle Gain | `0.01` | 0–1 | Low-pass gain at full vacuum (interpolated from 1.0 at ground) |
 | Muffle Gain HF | `0.005` | 0–1 | Low-pass high-frequency gain at full vacuum |
 | Atmosphere Layers | 8 pairs | `altitude:pressure` list | The pressure curve, see [[Atmosphere Layers]] |
-| Enable Temperature | `ON` | toggle | Freezing (ice overlay) as pressure drops |
+| Enable Temperature | `ON` | toggle | Freezing (ice overlay) as pressure drops — starts above Y ~400, remapped to 0 there |
 | Freeze Interval | `20` | 1–200 | Ticks between freeze damage ticks — damage scales with altitude and time spent exposed |
 | Enable Oxygen | `ON` | toggle | Suffocation in thin air (progress ≥ 0.5, ~Y 400+) without a Stellar Suit |
 | Oxygen Rate | `8` | 1–100 | Air units consumed per second at altitude |
