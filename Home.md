@@ -9,7 +9,7 @@
 - **Fall Damage** — Three modes: vanilla, disabled, or velocity-based with configurable scale and minimum velocity (shared between The End and the Overworld)
 - **Muffled Audio** — Low-pass audio filter in The End, smoothly interpolated from the pressure curve in the Overworld
 - **Particle Physics** — Reduced particle gravity for a space-like feel
-- **Starship** — Build a two-block rocket (Super Heavy booster + Starship upper stage), launch, separate in space, drift, and land with full engine audio
+- **Starship**
 - **Stellar Suit** — Four-piece armor set; the chestplate carries an oxygen tank that drains at altitude and recharges at full pressure
 - **Sable Compat** — Generates `dimension_physics` datapacks for The End and the Overworld from the same pressure curve
 - **Modded Config Screen** — Cloth Config bundled; *All*, *The End*, *Overworld*, and *General* tabs
