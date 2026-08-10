@@ -20,7 +20,7 @@
 1. Install the mod on a NeoForge 1.21.1 server and client (Cloth Config is bundled — no manual install).
 2. Join any world — The End has low gravity by default.
 3. For Overworld space, fly up past Y=64 — the atmosphere is enabled by default and ramps to vacuum by Y=3500.
-4. Wear a **Stellar Helmet + Chestplate** to survive thin air, or fly a **Starship**.
+4. Wear a **Stellar Helmet + Chestplate** to survive thin air.
 5. Optionally install [Sable](https://modrinth.com/mod/sable) for full physics-engine integration (required for the starship).
 
 ## Pages
