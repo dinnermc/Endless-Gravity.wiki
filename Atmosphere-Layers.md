@@ -1,6 +1,6 @@
 # Atmosphere Layers
 
-The Overworld (and Sable sub-levels) use a single configurable **pressure curve** instead of hardcoded layer constants. Every atmosphere system — gravity, muffling, and the Sable datapack — derives from the same curve.
+The Overworld (and Sable sub-levels) use a single configurable **pressure curve** instead of hardcoded layer constants. Gravity, muffling, and the Sable datapack all derive from it.
 
 ## Pressure
 

@@ -1,14 +1,14 @@
 # Endless Gravity
 
-+**Endless Gravity** adds low gravity to The End and a pressure-curve atmosphere to the Overworld, with Sable sub-level support.
+**Endless Gravity** adds low gravity to The End and a pressure-curve atmosphere to the Overworld, with Sable sub-level support.
 
 ## Features
 
-- **Overworld Atmosphere** - A continuous pressure curve (8 configurable altitude → pressure layers) drives everything: gravity weakens as you ascend and audio muffles up to full vacuum at Y 3500
+- **Overworld Atmosphere** - A continuous pressure curve (8 configurable altitude → pressure layers): gravity weakens as you ascend and audio muffles, up to full vacuum at Y 3500
 - **End & Sable Gravity** - Configurable upward force for players, items, arrows, projectiles, and falling blocks in The End
 - **Fall Damage** - Three modes: vanilla, disabled, or velocity-based with configurable scale and minimum velocity (shared between The End and the Overworld)
 - **Muffled Audio** - Low-pass audio filter in The End, smoothly interpolated from the pressure curve in the Overworld
-- **Dinner Plush** - decorative plush block with a toy sound
+- **Dinner Plush** - Decorative plush block with a toy sound
 - **Sable Compat** - Generates `dimension_physics` datapacks for The End and the Overworld from the same pressure curve
 - **Modded Config Screen** - Cloth Config bundled; *All*, *The End*, *Overworld*, and *General* tabs
 - **Addon API** - `EndlessGravityAPI` utilities (pressure, progress, Sable helpers, sub-level projection) plus the `gravity_immune` entity tag
