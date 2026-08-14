@@ -50,5 +50,4 @@ The projection:
 
 - Datapacks are generated on first world load when Sable is present; changing Sable settings on the config screen regenerates them immediately
 - Sable reads datapack values at world load — in-game changes require a restart or `/reload`
-- The starship requires Sable: launch, separation, cruise, and landing all run as Sable rigid-body sub-level physics
 - Atmosphere effects automatically apply inside Sable sub-levels in the Overworld dimension
