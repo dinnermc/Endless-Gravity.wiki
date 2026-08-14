@@ -1,6 +1,6 @@
 # Endless Gravity
 
-**Endless Gravity** transforms the void into a true space experience. It adds a configurable pressure-curve atmosphere to the Overworld, low gravity to The End, and seamless integration with Sable's sub-level physics.
++**Endless Gravity** adds low gravity to The End and a pressure-curve atmosphere to the Overworld, with Sable sub-level support.
 
 ## Features
 
