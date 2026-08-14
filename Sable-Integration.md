@@ -40,7 +40,7 @@ See [[Configuration]] → *Sable Integration*. Settings only appear when Sable i
 
 ## Real Y Projection
 
-Sable sub-levels use their own local Y coordinate system. Endless Gravity uses `EndlessGravityAPI.getRealY(...)` to project sub-level coordinates to global Overworld Y, so the pressure curve (gravity, muffle, temperature, oxygen) applies correctly regardless of sub-level altitude.
+Sable sub-levels use their own local Y coordinate system. Endless Gravity uses `EndlessGravityAPI.getRealY(...)` to project sub-level coordinates to global Overworld Y, so the pressure curve (gravity, muffle) applies correctly regardless of sub-level altitude.
 
 The projection:
 1. For non-Sable dimensions (Overworld, End, Nether): returns the entity's actual Y

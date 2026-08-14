@@ -16,13 +16,10 @@ All gameplay-affecting values are synced from server to client on login.
 | Arrow Gravity Offset | `0.03` | 0–0.04 | Upward force per tick for arrows/tridents |
 | Thrown Projectile Offset | `0.018` | 0–0.025 | Upward force per tick for thrown projectiles |
 | Falling Block Offset | `0.035` | 0–0.1 | Upward force per tick for sand, gravel, anvils, dragon eggs |
-| Particle Gravity Multiplier | `0.3` | 0–1 | 0 = no particle gravity, 1 = vanilla |
-| Audio Filter Gain | `0.1` | 0–1 | Low-pass filter volume in The End (lower = more muffled) |
-| Audio Filter Gain HF | `0.05` | 0–1 | Low-pass filter high-frequency volume |
+| Audio Filter Gain | `0.35` | 0–1 | Low-pass filter volume in The End (lower = more muffled) |
+| Audio Filter Gain HF | `0.25` | 0–1 | Low-pass filter high-frequency volume |
 
 The audio filter settings require a restart (marked in amber).
-
-**The End is a full vacuum** at every altitude: `Enable Temperature` and `Enable Oxygen` (from the Overworld section) also apply there as constant max intensity — players freeze and suffocate anywhere in The End unless wearing the Stellar Suit, and the oxygen tank drains without ever recharging (there is no atmosphere to recharge from).
 
 ---
 
@@ -44,17 +41,10 @@ Controls the atmospheric system above Y 64 (and in Sable sub-levels).
 |---|---|---|---|
 | Enable Atmosphere | `ON` | toggle | Master toggle for Overworld space physics |
 | Entity Gravity | `ON` | toggle | Apply the pressure-curve gravity to entities |
-| Max Gravity Offset | `0.075` | 0–0.2 | Upward force at full vacuum (progress × max) — keep slightly below vanilla 0.08 so a tiny residual pull remains instead of zero-G |
+| Max Gravity Offset | `0.075` | 0–0.1 | Upward force at full vacuum (progress × max) — keep slightly below vanilla 0.08 so a tiny residual pull remains instead of zero-G |
 | Muffle Gain | `0.01` | 0–1 | Low-pass gain at full vacuum (interpolated from 1.0 at ground) |
 | Muffle Gain HF | `0.005` | 0–1 | Low-pass high-frequency gain at full vacuum |
 | Atmosphere Layers | 8 pairs | `altitude:pressure` list | The pressure curve, see [[Atmosphere Layers]] |
-| Enable Temperature | `ON` | toggle | Freezing (ice overlay) as pressure drops — starts above Y ~400, remapped to 0 there |
-| Freeze Interval | `20` | 1–200 | Ticks between freeze damage ticks — damage scales with altitude and time spent exposed |
-| Enable Oxygen | `ON` | toggle | Suffocation in thin air (progress ≥ 0.5, ~Y 400+) without a Stellar Suit |
-| Oxygen Rate | `8` | 1–100 | Air units consumed per second at altitude |
-| Tank Capacity | `1000` | 50–5000 | Stellar chestplate oxygen tank capacity |
-| Recharge Rate | `5` | 1–200 | Tank recharges per second at full pressure |
-| Suffocation Fade Ticks | `100` | 20–600 | Oxygen level at which suffocation begins to fade in |
 
 **Default pressure curve** (`altitude:pressure`):
 
@@ -102,4 +92,4 @@ Shown when [Sable](https://modrinth.com/mod/sable) is installed.
 
 ## Config Sync
 
-All gameplay-affecting settings (End gravity, fall damage, atmosphere, temperature, oxygen) are synced from server to client on login via `ConfigSyncPayload`. Client-only settings (audio filter gains, particle multiplier, oxygen recharge rate) and the Sable datapack settings remain local. Addons can read `Config.COMMON` directly — gameplay values are always the server-synced ones after login.
+All gameplay-affecting settings (End gravity, fall damage, atmosphere) are synced from server to client on login via `ConfigSyncPayload`. Client-only settings (audio filter gains) and the Sable datapack settings remain local. Addons can read `Config.COMMON` directly — gameplay values are always the server-synced ones after login.

@@ -1,6 +1,6 @@
 # Atmosphere Layers
 
-The Overworld (and Sable sub-levels) use a single configurable **pressure curve** instead of hardcoded layer constants. Every atmosphere system — gravity, muffling, temperature, oxygen, and the Sable datapack — derives from the same curve.
+The Overworld (and Sable sub-levels) use a single configurable **pressure curve** instead of hardcoded layer constants. Every atmosphere system — gravity, muffling, and the Sable datapack — derives from the same curve.
 
 ## Pressure
 
@@ -45,32 +45,6 @@ The low-pass audio filter interpolates from clear (gain=1.0, gainHF=1.0) at full
 muffleGain(y)  = 1 - progress(y) × (1 - Muffle Gain)       (default Muffle Gain 0.01)
 muffleGainHF(y) = 1 - progress(y) × (1 - Muffle Gain HF)   (default Muffle Gain HF 0.005)
 ```
-
-### Temperature
-
-When `Enable Temperature` is on, the player accumulates freeze (ice overlay) as pressure drops. Freezing only starts above atmosphere progress ≥ 0.5 (roughly Y 400+ with the default curve, same threshold as suffocation) and is remapped so it begins at 0 exactly there, ramping to max at deep space — the troposphere stays frost-free.
-
-```
-freezeProgress(y) = (progress(y) - 0.5) / 0.5   (only when progress ≥ 0.5, 0 otherwise)
-```
-
-Freeze damage is applied every `Freeze Interval` ticks (default 20), scaling with altitude **and** time spent exposed — the longer a player lingers in the cold, the harder each burst hits. Only the Stellar Suit stops it.
-
-In **The End** the same effects apply at constant full intensity at every altitude (the dimension has no pressure curve — it is always vacuum).
-
-### Oxygen
-
-When `Enable Oxygen` is on, players in genuinely thin air (atmosphere progress ≥ 0.5, roughly Y 400+ with the default curve) take suffocation damage unless wearing the Stellar Helmet + Chestplate. The threshold keeps the troposphere breathable so elevated respawn points never cause a death loop.
-
-```
-oxygenProgress(y) = progress(y)
-```
-
-The Stellar chestplate tank drains at `Oxygen Rate` units per second while breathing thin air, and recharges at `Recharge Rate` per second at full pressure. Without the suit, thin air applies a gradual suffocation overlay (`Suffocation Fade Ticks`) and then drowning damage.
-
-## The End
-
-The End has no atmosphere curve: it is a **full vacuum at every altitude**. Both `Enable Temperature` and `Enable Oxygen` apply there at constant maximum intensity — freezing and suffocation work anywhere in the dimension regardless of Y. The Stellar Suit still protects (helmet + chestplate for breathing), but the tank can never recharge inside The End since there is no atmospheric pressure to pull oxygen from.
 
 ## Real Y Projection (Sable Sub-levels)
 

@@ -43,10 +43,6 @@ double offset = EndlessGravityAPI.getAtmosphereOffset(y);
 // Muffle gains at a Y level (1.0 at full pressure, config value at vacuum)
 double muffleGain  = EndlessGravityAPI.getAtmosphereMuffleGain(y);
 double muffleGainHF = EndlessGravityAPI.getAtmosphereMuffleGainHF(y);
-
-// Temperature / oxygen progress (both equal the atmosphere progress)
-double temp   = EndlessGravityAPI.getTemperatureProgress(y);
-double oxygen = EndlessGravityAPI.getOxygenProgress(y);
 ```
 
 ## Constants
@@ -87,6 +83,6 @@ All gameplay-affecting config values are synced from server to client on login v
 
 - **Server side**: uses the server's config file
 - **Client side**: overrides local config with server values on login
-- **Client-only** settings (audio filter gains, particle multiplier, oxygen recharge rate) remain local
+- **Client-only** settings (audio filter gains) remain local
 
 Addons can read `Config.COMMON` directly (fields are `ConfigValue<?>`) — gameplay values always reflect the server-synced ones after login.
