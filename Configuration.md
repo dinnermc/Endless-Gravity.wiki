@@ -27,7 +27,7 @@ The audio filter settings require a restart (marked in amber).
 
 | Setting | Default | Range | Description |
 |---|---|---|---|
-| Fall Damage Mode | `Velocity-Based` | Normal / Disabled / Velocity-Based | Applies in both The End and the Overworld |
+| Fall Damage Mode | `Velocity-Based` | Normal / Disabled / Velocity-Based | Applies in The End and Sable dimensions; the Overworld keeps vanilla damage |
 | Fall Damage Velocity Scale | `1.0` | 0.1–10 | Damage = velocity × scale (Velocity-Based mode) |
 | Fall Damage Min Velocity | `0.6` | 0–5 | Minimum fall velocity before damage applies |
 
@@ -42,6 +42,7 @@ Controls the atmospheric system above Y 64 (and in Sable sub-levels).
 | Enable Atmosphere | `ON` | toggle | Master toggle for Overworld space physics |
 | Entity Gravity | `ON` | toggle | Apply the pressure-curve gravity to entities |
 | Max Gravity Offset | `0.075` | 0–0.1 | Upward force at full vacuum (progress × max) — keep slightly below vanilla 0.08 so a tiny residual pull remains instead of zero-G |
+| No Fall Damage Above | `400` | 64–3500 | Above this Y, fall damage is cancelled in the Overworld (and Sable sub-levels) |
 | Muffle Gain | `0.01` | 0–1 | Low-pass gain at full vacuum (interpolated from 1.0 at ground) |
 | Muffle Gain HF | `0.005` | 0–1 | Low-pass high-frequency gain at full vacuum |
 | Atmosphere Layers | 8 pairs | `altitude:pressure` list | The pressure curve, see [[Atmosphere Layers]] |
