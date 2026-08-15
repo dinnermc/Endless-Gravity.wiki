@@ -27,7 +27,7 @@ The audio filter settings require a restart (marked in amber).
 
 | Setting | Default | Range | Description |
 |---|---|---|---|
-| Fall Damage Mode | `Normal` | Normal / Disabled | Applies in The End and Sable dimensions; the Overworld keeps vanilla damage |
+| Fall Damage Mode | `Disabled` | Normal / Disabled | Applies in The End and Sable dimensions; the Overworld keeps vanilla damage |
 
 ---
 
