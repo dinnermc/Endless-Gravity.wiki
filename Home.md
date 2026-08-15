@@ -6,7 +6,7 @@
 
 - **Overworld Atmosphere** - A continuous pressure curve (8 configurable altitude → pressure layers): gravity weakens as you ascend and audio muffles, up to full vacuum at Y 3500
 - **End & Sable Gravity** - Configurable upward force for players, items, arrows, projectiles, and falling blocks in The End
-- **Fall Damage** - Three modes: vanilla, disabled, or velocity-based with configurable scale and minimum velocity (The End and Sable dimensions; the Overworld keeps vanilla damage, cancelled above a configurable altitude)
+- **Fall Damage** - Two modes: vanilla or disabled (The End and Sable dimensions; the Overworld keeps vanilla damage, cancelled above a configurable altitude)
 - **Muffled Audio** - Low-pass audio filter in The End, smoothly interpolated from the pressure curve in the Overworld
 - **Sable Compat** - Generates `dimension_physics` datapacks for The End and the Overworld from the same pressure curve
 - **Modded Config Screen** - Cloth Config bundled; *All*, *The End*, *Overworld*, and *General* tabs

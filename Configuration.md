@@ -27,9 +27,7 @@ The audio filter settings require a restart (marked in amber).
 
 | Setting | Default | Range | Description |
 |---|---|---|---|
-| Fall Damage Mode | `Velocity-Based` | Normal / Disabled / Velocity-Based | Applies in The End and Sable dimensions; the Overworld keeps vanilla damage |
-| Fall Damage Velocity Scale | `1.0` | 0.1–10 | Damage = velocity × scale (Velocity-Based mode) |
-| Fall Damage Min Velocity | `0.6` | 0–5 | Minimum fall velocity before damage applies |
+| Fall Damage Mode | `Normal` | Normal / Disabled | Applies in The End and Sable dimensions; the Overworld keeps vanilla damage |
 
 ---
 
