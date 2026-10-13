@@ -8,9 +8,9 @@ Check the **The End** tab: *Enable Entity Gravity* (and per-entity toggles) may 
 
 Overworld gravity only eases off well above the ground. The default atmosphere starts at **Y 64** and reaches full strength around **Y 3500**, so at normal build heights the effect is small. Jump off a high platform or fly up to feel it. Also confirm **Overworld → Enable Atmosphere** and **Entity Gravity** are on.
 
-### Changing "Max Gravity Offset" does nothing in the Overworld
+### I changed "Max Gravity Offset" and the Overworld didn't change
 
-That value is the peak of the **layered** curve. In a default install the Overworld has its own atmosphere entry in `config/endless_gravity/dimensions.json`, which overrides it with a **linear** ramp between `atmosphereBaseAltitude` (64) and `atmosphereMaxAltitude` (3500). Edit that file to change the Overworld ramp. See [[Atmosphere Layers]] and [[Custom Dimensions]].
+That value is the peak of the **layered** curve and only applies to dimensions **without** their own atmosphere entry. In a default install the Overworld *has* one, in `config/endless_gravity/dimensions.json`, which overrides it with a **linear** ramp between `atmosphereBaseAltitude` (64) and `atmosphereMaxAltitude` (3500). Edit that file to change the Overworld ramp. The config screen shows a tooltip saying this too. See [[Atmosphere Layers]] and [[Custom Dimensions]].
 
 ### No config screen
 

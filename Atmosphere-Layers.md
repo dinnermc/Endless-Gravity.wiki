@@ -45,6 +45,8 @@ Entity gravity for an atmosphere is resolved **per dimension**:
 
 The shipped `dimensions.json` gives the Overworld an atmosphere entry (base 64, max 3500, peak 0.075), so **in a default install Overworld entity gravity follows that linear ramp**, while audio and Sable keep using the 8-layer curve. The two agree at the endpoints (Y 64 and Y 3500) but differ in between.
 
+> This is intentional: the 8-layer curve is the atmospheric *profile* that shapes sound and Sable, while entity gravity uses the per-dimension ramp so it stays independent and easy to tune. The two are not meant to be identical.
+
 ## Derived Systems
 
 ### Gravity (layered fallback)
