@@ -1,28 +1,44 @@
 # Endless Gravity
 
-**Endless Gravity** adds low gravity to The End and a pressure-curve atmosphere to the Overworld, with Sable sub-level support.
+**Endless Gravity** adds low gravity to The End and a continuous, altitude-based atmosphere to the Overworld. It runs on **Fabric** and **NeoForge** for Minecraft 1.21.1, with the same config and behaviour on both (see [[Loader Differences]] for the few exceptions).
+
+| | |
+|---|---|
+| **Minecraft** | 1.21.1 |
+| **Loaders** | Fabric (Fabric Loader 0.16+) · NeoForge 21.1+ |
+| **Downloads** | [Modrinth](https://modrinth.com/mod/endless-gravity) · [GitHub Releases](https://github.com/dinnermc/Endless-Gravity/releases) |
+| **License** | Apache 2.0 |
 
 ## Features
 
-- **Overworld Atmosphere** - A continuous pressure curve (8 configurable altitude → pressure layers): gravity weakens as you ascend and audio muffles, up to full vacuum at Y 3500
-- **End & Sable Gravity** - Configurable upward force for players, items, arrows, projectiles, and falling blocks in The End
-- **Fall Damage** - Two modes: vanilla or disabled (The End and Sable dimensions; the Overworld keeps vanilla damage, cancelled above a configurable altitude)
-- **Muffled Audio** - Low-pass audio filter in The End, smoothly interpolated from the pressure curve in the Overworld
-- **Sable Compat** - Generates `dimension_physics` datapacks for The End and the Overworld from the same pressure curve
-- **Modded Config Screen** - Cloth Config bundled; *All*, *The End*, *Overworld*, and *General* tabs
-- **Addon API** - stable `GravityApi` (query the gravity an entity gets, register modifiers to change or cancel it, atmosphere queries) plus the `gravity_immune` entity tag
+- **The End** — reduced gravity for players, mobs, dropped items, arrows/tridents, thrown projectiles and falling blocks, each with its own configurable offset
+- **Overworld atmosphere** — a continuous pressure curve (8 configurable `altitude:pressure` layers) weakens gravity and muffles audio above Y 64, ramping to full vacuum by Y 3500
+- **Fall damage** — normal or disabled in The End (and Sable dimensions), with separate player and mob modes, and no fall damage above a configurable altitude in the Overworld
+- **Muffled audio** — a low-pass filter in The End and a height-driven one in the Overworld, both following the pressure curve
+- **Custom dimensions** — opt any dimension into reduced gravity and/or the atmosphere curve via `config/endless_gravity/dimensions.json`
+- **Config screen** — Cloth Config (bundled) with *All*, *The End*, *Overworld* and *General* tabs
+- **Addon API** — a stable `GravityApi` to query the gravity an entity gets and to change or cancel it, plus the `endless_gravity:gravity_immune` tag
+- **Sable integration** (NeoForge only) — physics datapacks generated automatically for The End and the Overworld
+- **Server-friendly** — works on a dedicated server; gameplay config is synced to clients on login
 
 ## Quick Start
 
-1. Install the mod on a NeoForge 1.21.1 server and client (Cloth Config is bundled - no manual install).
-2. Join any world - The End has low gravity by default.
-3. For Overworld space, fly up past Y=64 - the atmosphere is enabled by default and ramps to vacuum by Y=3500.
-4. Optionally install [Sable](https://modrinth.com/mod/sable) for full physics-engine integration (the mod runs fine without it, only sub-level physics and the datapacks are skipped).
+1. Install the right build for your loader (see [[Installation]]).
+2. Launch the game — The End already has low gravity by default.
+3. For Overworld space, fly above Y 64: gravity eases off and audio muffles, reaching vacuum around Y 3500.
+4. Open the config screen to tune every offset, the pressure curve and fall damage:
+   - NeoForge — *Mods → Endless Gravity → Config*
+   - Fabric — *Mod Menu → Endless Gravity → Config*
 
 ## Pages
 
-- [[Configuration]] - All config options with defaults
-- [[Atmosphere Layers]] - How the pressure curve works
-- [[Addon API]] - API methods, tags, config sync
-- [[Addon Development]] - Guide for modders
-- [[Sable Integration]] - Datapack generation and physics
+- [[Installation]] — downloads, requirements, file locations
+- [[Configuration]] — every option with defaults and ranges
+- [[Atmosphere Layers]] — how the pressure curve works
+- [[Custom Dimensions]] — opt your own dimensions into the system
+- [[Loader Differences]] — Fabric vs NeoForge
+- [[Addon API]] — the stable `GravityApi`, tags, config sync
+- [[Addon Development]] — guide for modders
+- [[How It Works]] — resolution pipeline and application points
+- [[Sable Integration]] — datapack generation and physics (NeoForge)
+- [[Troubleshooting]] — common questions and fixes

@@ -120,6 +120,9 @@ double progress = GravityApi.getAtmosphereProgress(y);
 double offset = GravityApi.getAtmosphereOffset(y);
 ```
 
+`getPressure` / `getAtmosphereProgress` / `getAtmosphereOffset` read the configured 8-layer curve (the model driving audio and Sable). A dimension with its own atmosphere entry ramps differently, so use `getGravityOffset(entity)` for the value the mod actually applies to an entity.
+
+
 ## Constants
 
 ```java

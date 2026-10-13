@@ -1,5 +1,7 @@
 # Sable Integration
 
+> **NeoForge only.** Sable is not supported on the Fabric build.
+
 If [Sable](https://modrinth.com/mod/sable) is installed, Endless Gravity automatically detects it and generates Minecraft datapacks for Sable's physics engine. Sable is optional — without it, gravity, atmosphere, and audio still work via the built-in tick handlers.
 
 ## How It Works
@@ -40,7 +42,7 @@ See [[Configuration]] → *Sable Integration*. Settings only appear when Sable i
 
 ## Real Y Projection
 
-Sable sub-levels use their own local Y coordinate system. Endless Gravity uses `EndlessGravityAPI.getRealY(...)` to project sub-level coordinates to global Overworld Y, so the pressure curve (gravity, muffle) applies correctly regardless of sub-level altitude.
+Sable sub-levels use their own local Y coordinate system. Endless Gravity uses `GravityApi.getRealY(...)` to project sub-level coordinates to global Overworld Y, so the pressure curve (gravity, muffle) applies correctly regardless of sub-level altitude.
 
 The projection:
 1. For non-Sable dimensions (Overworld, End, Nether): returns the entity's actual Y
