@@ -1,6 +1,6 @@
 # Addon Development
 
-Guide for mods that extend Endless Gravity's mechanics. Since 1.1.0 the mod exposes a static API (`EndlessGravityAPI`) and datapack tags instead of cancellable events.
+Guide for mods that extend Endless Gravity's mechanics. The supported surface is the `dinner.dev.endless_gravity.api` package (`GravityApi`) plus datapack tags. It works the same on Fabric and NeoForge — use the loader's own entrypoint to register modifiers.
 
 ## Use Cases
 
@@ -10,11 +10,69 @@ Guide for mods that extend Endless Gravity's mechanics. Since 1.1.0 the mod expo
 - **Custom entities** that float or behave differently in The End
 - **Custom dimensions** that reuse the atmosphere pressure curve
 
+## Depending on the API
+
+```gradle
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
+dependencies {
+    modImplementation "maven.modrinth:endless-gravity:1.3.0"                  // NeoForge
+    // modImplementation "maven.modrinth:endless-gravity:1.3.0-1.21.1-fabric"  // Fabric
+}
+```
+
+Add `endless_gravity` to your dependencies (`depends` in `fabric.mod.json`, or a `[[dependencies.mymod]]` entry in `neoforge.mods.toml`) so the loader enforces a compatible version.
+
 ## Examples
+
+### Change gravity for your own rules (modifier)
+
+The main hook is `GravityApi.registerModifier(...)` — the "calculate gravity" event. It runs whenever the mod resolves an offset for an entity. Register it once, at mod init or server start.
+
+Armor that cancels gravity while worn:
+
+```java
+GravityApi.registerModifier(
+        ResourceLocation.fromNamespaceAndPath("mymod", "feather_boots"),
+        0,
+        ctx -> {
+            if (ctx.channel() == GravityChannel.PLAYER
+                    && ctx.entity() instanceof LivingEntity living
+                    && living.getItemBySlot(EquipmentSlot.FEET).is(MyItems.FEATHER_BOOTS)) {
+                ctx.cancel(); // leave vanilla gravity alone
+            }
+        });
+```
+
+A custom dimension that adds its own lift:
+
+```java
+GravityApi.registerModifier(
+        ResourceLocation.fromNamespaceAndPath("mymod", "moon"),
+        0,
+        ctx -> {
+            if (ctx.level().dimension().location().toString().equals("mymod:moon")) {
+                ctx.addOffset(0.03);
+            }
+        });
+```
+
+See [[Addon API]] for the full modifier contract (priority order, per-entity modifiers, `setOffset`/`addOffset`/`cancel`).
+
+### Read the gravity the mod would apply
+
+```java
+double offset = GravityApi.getGravityOffset(entity); // 0.0 if vanilla gravity is left alone
+```
 
 ### Gravity Immune Entity (datapack)
 
-Make a custom entity ignore low gravity in The End via a datapack tag — create `data/mymod/tags/entity/gravity_immune.json` (with `endless_gravity` as a dependency):
+Make a custom entity ignore reduced gravity via a datapack tag — create `data/mymod/tags/entity_type/gravity_immune.json` (with `endless_gravity` as a dependency):
 
 ```json
 {
@@ -28,7 +86,7 @@ Make a custom entity ignore low gravity in The End via a datapack tag — create
 Or check the tag at runtime:
 
 ```java
-boolean immune = EndlessGravityAPI.isGravityImmune(entity);
+boolean immune = GravityApi.isGravityImmune(entity);
 ```
 
 ### Read Atmosphere State
@@ -36,7 +94,7 @@ boolean immune = EndlessGravityAPI.isGravityImmune(entity);
 React to the pressure curve for your own mechanics (e.g., a magic spell that strengthens with altitude):
 
 ```java
-double progress = EndlessGravityAPI.getAtmosphereProgress(player.getY());
+double progress = GravityApi.getAtmosphereProgress(player.getY());
 if (progress > 0.5) {
     // in the upper atmosphere — boost your effect
 }
@@ -47,25 +105,12 @@ if (progress > 0.5) {
 If your mod works inside Sable sub-levels, project coordinates to global space:
 
 ```java
-double globalY = EndlessGravityAPI.getRealY(entity);
-```
-
-### Custom Dimension Gravity
-
-Apply gravity yourself for a custom dimension — Endless Gravity only affects The End (low gravity) and the Overworld/Sable (atmosphere):
-
-```java
-NeoForge.EVENT_BUS.addListener(EntityTickEvent.Pre.class, event -> {
-    Entity entity = event.getEntity();
-    if (entity.level().dimension() == MY_CUSTOM_DIMENSION) {
-        entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.03, 0));
-    }
-});
+double globalY = GravityApi.getRealY(entity);
 ```
 
 ### Read Synced Config Values
 
-Read the effective (server-synced) config values from `Config.COMMON`:
+Read the effective (server-synced) config values from `Config.COMMON` (internal):
 
 ```java
 import dinner.dev.endless_gravity.Config;
@@ -76,7 +121,8 @@ double endOffset  = Config.COMMON.playerGravityOffset.get();
 
 ## Tips
 
-- `EndlessGravityAPI` methods are safe to call on any thread; they never touch the config screen
-- All API reads are cheap — they are pure lookups against the configured curve
-- Add `endless_gravity` to your `neoforge.mods.toml` dependencies if you compile against the API
+- `GravityApi` query methods are cheap and safe to call on any thread; they never touch the config screen
+- Modifiers run for every candidate entity, every tick — keep them cheap and side-effect free
+- Register modifiers once. Re-registering the same id replaces the previous modifier; `unregisterModifier(id)` removes it
+- Add `endless_gravity` to your loader metadata if you compile against the API
 - The `gravity_immune` tag is an entity **type** tag — immunity is per entity type, not per instance

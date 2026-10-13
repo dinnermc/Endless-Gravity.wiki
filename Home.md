@@ -10,7 +10,7 @@
 - **Muffled Audio** - Low-pass audio filter in The End, smoothly interpolated from the pressure curve in the Overworld
 - **Sable Compat** - Generates `dimension_physics` datapacks for The End and the Overworld from the same pressure curve
 - **Modded Config Screen** - Cloth Config bundled; *All*, *The End*, *Overworld*, and *General* tabs
-- **Addon API** - `EndlessGravityAPI` utilities (pressure, progress, Sable helpers, sub-level projection) plus the `gravity_immune` entity tag
+- **Addon API** - stable `GravityApi` (query the gravity an entity gets, register modifiers to change or cancel it, atmosphere queries) plus the `gravity_immune` entity tag
 
 ## Quick Start
 
