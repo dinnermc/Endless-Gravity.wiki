@@ -77,7 +77,7 @@ See [[Sable Integration]] for details.
 | Muffle Gain | `0.01` | 0–1 | Low-pass gain at full vacuum (interpolated from 1.0 at the ground) |
 | Muffle Gain HF | `0.005` | 0–1 | High-frequency part of the muffle |
 
-> **Entity gravity in the Overworld** is resolved per dimension. The shipped `dimensions.json` gives the Overworld an atmosphere entry (base 64, max 3500, peak 0.075), so gravity ramps **linearly** between those altitudes and the `Max Gravity Offset` above only applies to dimensions without their own entry. See [[Atmosphere Layers]] and [[Custom Dimensions]].
+> **Entity gravity in the Overworld** always follows the eight-layer pressure curve (the same profile as atmospheric audio and the Sable datapack): `offset(y) = progress(y) × Max Gravity Offset`. The shipped `dimensions.json` still has a `minecraft:overworld` entry, but its linear ramp is ignored. See [[Atmosphere Layers]] and [[Custom Dimensions]].
 
 ### Atmosphere Layers
 

@@ -10,7 +10,7 @@ Overworld gravity only eases off well above the ground. The default atmosphere s
 
 ### I changed "Max Gravity Offset" and the Overworld didn't change
 
-That value is the peak of the **layered** curve and only applies to dimensions **without** their own atmosphere entry. In a default install the Overworld *has* one, in `config/endless_gravity/dimensions.json`, which overrides it with a **linear** ramp between `atmosphereBaseAltitude` (64) and `atmosphereMaxAltitude` (3500). Edit that file to change the Overworld ramp. The config screen shows a tooltip saying this too. See [[Atmosphere Layers]] and [[Custom Dimensions]].
+`Max Gravity Offset` is the peak of the **layered** curve (`offset = progress × max`) and *does* apply to the Overworld. If nothing changes, make sure **Overworld → Enable Atmosphere** and **Entity Gravity** are on, and that you are above **Y 64** (progress is 0 at sea level). Note the shipped `config/endless_gravity/dimensions.json` still contains a `minecraft:overworld` entry, but its linear ramp is **ignored** by the Overworld. See [[Atmosphere Layers]] and [[Custom Dimensions]].
 
 ### No config screen
 

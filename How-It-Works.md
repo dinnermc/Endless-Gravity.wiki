@@ -31,7 +31,7 @@ Before applying, an entity is skipped when any of these hold:
 The base offset is the first rule that matches:
 
 1. **Custom dimension gravity** — a `dimensions.json` entry with `enableCustomGravity` (players and mobs only)
-2. **Atmosphere** — the dimension's own atmosphere, otherwise the built-in Overworld/Sable curve
+2. **Atmosphere** — the built-in Overworld 8-layer curve, or another dimension's own atmosphere entry
 3. **The End** — built-in End gravity
 
 Then every registered **modifier** runs (highest priority first, then the entity's own), and the final offset is applied with `setDeltaMovement(delta + (0, offset, 0))`, capped so it never exceeds the entity's own gravity. See [[Addon API]] for modifiers.

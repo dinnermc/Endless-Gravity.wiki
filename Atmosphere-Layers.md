@@ -1,6 +1,6 @@
 # Atmosphere Layers
 
-The Overworld's atmosphere is described by a single configurable **pressure curve** made of 8 `altitude:pressure` pairs. The curve is the backbone of atmospheric **audio**, the **Sable** datapack, and the read-only API — and it is also used for entity gravity whenever a dimension does not define its own atmosphere.
+The Overworld's atmosphere is described by a single configurable **pressure curve** made of 8 `altitude:pressure` pairs. The curve is the backbone of atmospheric **audio**, the **Sable** datapack, the read-only API, and **Overworld entity gravity**.
 
 ## Pressure
 
@@ -34,22 +34,20 @@ So progress is 0 at full atmosphere and 1 in vacuum.
 | Atmospheric **audio** muffling | Yes — interpolated from the curve via progress |
 | **Sable** Overworld datapack | Yes — every layer becomes a pressure-function entry |
 | API reads (`getPressure`, `getAtmosphereProgress`, `getAtmosphereOffset`) | Yes |
-| **Entity gravity** in the Overworld | Only when the dimension has no custom atmosphere entry (see below) |
+| **Entity gravity** in the Overworld | Yes — always interpolated from the 8-layer curve |
 
 ## Entity Gravity vs. the Curve
 
 Entity gravity for an atmosphere is resolved **per dimension**:
 
-- If the dimension has a custom entry with `enableAtmosphere: true`, gravity ramps **linearly** between that entry's `atmosphereBaseAltitude` and `atmosphereMaxAltitude` (see [[Custom Dimensions]]).
-- Otherwise — only when no such entry exists — the mod falls back to the layered curve: `offset(y) = progress(y) × atmosphereGravityMax`.
+- In the **Overworld**, gravity always follows the 8-layer curve: `offset(y) = progress(y) × atmosphereGravityMax`. This is the same curve that drives audio and the Sable datapack, so gravity stays in step with them.
+- Other dimensions may define their **own** atmosphere entry with `enableAtmosphere: true`; those ramp **linearly** between `atmosphereBaseAltitude` and `atmosphereMaxAltitude` (see [[Custom Dimensions]]).
 
-The shipped `dimensions.json` gives the Overworld an atmosphere entry (base 64, max 3500, peak 0.075), so **in a default install Overworld entity gravity follows that linear ramp**, while audio and Sable keep using the 8-layer curve. The two agree at the endpoints (Y 64 and Y 3500) but differ in between.
-
-> This is intentional: the 8-layer curve is the atmospheric *profile* that shapes sound and Sable, while entity gravity uses the per-dimension ramp so it stays independent and easy to tune. The two are not meant to be identical.
+> The shipped `dimensions.json` still contains a legacy `minecraft:overworld` entry, but its linear ramp is **ignored**: the Overworld always uses the layered curve. Audio, Sable and entity gravity therefore share the exact same profile.
 
 ## Derived Systems
 
-### Gravity (layered fallback)
+### Gravity (layered curve)
 
 ```
 offset(y) = progress(y) × Max Gravity Offset   (default 0.075)

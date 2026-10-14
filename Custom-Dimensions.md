@@ -44,15 +44,16 @@ The remaining fields — `atmosphereMuffleGain`, `atmosphereMuffleGainHF`, `enab
 ## Behaviour
 
 - **Custom gravity** (`enableCustomGravity: true`) works like The End: **players** get `playerGravityOffset`, **mobs** get `mobGravityOffset`. Only players and mobs are affected — items, arrows, thrown projectiles and falling blocks are not.
-- **Custom atmosphere** (`enableAtmosphere: true`) ramps **linearly** from `atmosphereBaseAltitude` (offset 0) to `atmosphereMaxAltitude` (offset `atmosphereGravityMax`) and applies to **all** entities. It is independent of the 8-layer pressure curve used for audio and Sable (see [[Atmosphere Layers]]).
+- **Custom atmosphere** (`enableAtmosphere: true`) ramps **linearly** from `atmosphereBaseAltitude` (offset 0) to `atmosphereMaxAltitude` (offset `atmosphereGravityMax`) and applies to **all** entities. It is independent of the 8-layer pressure curve used for audio, Sable and Overworld gravity (see [[Atmosphere Layers]]).
 - If neither flag is set for a dimension, it falls through to the built-in rules (Overworld atmosphere, or The End).
+- The **Overworld** is special: it always uses the built-in 8-layer curve, so a `minecraft:overworld` entry's `enableAtmosphere` / `atmosphereBaseAltitude` / `atmosphereMaxAltitude` / `atmosphereGravityMax` are ignored (see below).
 
 ### Precedence
 
 For players and mobs, the resolver stops at the first match:
 
 1. Custom dimension gravity
-2. Custom dimension atmosphere, otherwise the built-in Overworld/Sable atmosphere
+2. Built-in Overworld atmosphere (layered curve), otherwise a custom dimension atmosphere
 3. Built-in End gravity
 
 Items, arrows, thrown projectiles and falling blocks only use steps 2 and 3.
@@ -64,9 +65,9 @@ The default file contains an entry for both vanilla dimensions:
 | Dimension | Custom gravity | Atmosphere |
 |---|---|---|
 | `minecraft:the_end` | on (`mobGravityOffset` 0.025) | off |
-| `minecraft:overworld` | off | on (base 64, max 3500, `atmosphereGravityMax` 0.075) |
+| `minecraft:overworld` | off | on (legacy entry — **ignored**, see below) |
 
-Because the Overworld entry has an atmosphere, **entity gravity in the Overworld follows that linear ramp** (0 at Y 64 → 0.075 at Y 3500). The 8-layer pressure curve still drives atmospheric **audio** and the **Sable** datapack — see [[Atmosphere Layers]] for how the two relate.
+The Overworld entry is a legacy leftover: **entity gravity in the Overworld always follows the 8-layer pressure curve** (same profile as atmospheric **audio** and the **Sable** datapack), so that entry's `atmosphereGravityMax` / `atmosphereBaseAltitude` / `atmosphereMaxAltitude` have no effect. Use the **Overworld** config tab (`Max Gravity Offset` and the eight layers) to tune it — see [[Atmosphere Layers]].
 
 ## Examples
 
